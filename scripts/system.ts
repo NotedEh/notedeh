@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const INSTALLED = '/lib/apk/db/installed', NODE = '/usr/local/LICENSE';
+const INSTALLED = '/lib/apk/db/installed';
 
 export type Program = { name: string; version: string; license: string; origin: string; commit: string };
 
@@ -29,10 +29,10 @@ Source code: whoever got this image can also ask for the complete source code of
 export function system(contact: string | undefined): string[] {
   if (!existsSync(INSTALLED)) return [];
   if (!contact) throw new Error('package.json needs an email address under "bugs", where people can ask for the source code of the programs in the image.');
+  // That of Node.js is /usr/local/LICENSE of its image. The one for ARM comes without it.
   const texts = path.join(import.meta.dirname, 'texts-of-licenses');
   return [
     describe(programs(readFileSync(INSTALLED, 'utf8')), contact),
     ...readdirSync(texts).sort().map((file) => readFileSync(path.join(texts, file), 'utf8').trim()),
-    `Node.js\nhttps://nodejs.org\n\n${readFileSync(NODE, 'utf8').trim()}`,
   ].map((text) => `${text}\n`);
 }
