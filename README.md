@@ -97,6 +97,7 @@ NotedEh makes a backup and then updates its database by itself. [Updates](docs/u
 | | [The demo, and a NotedEh to try things in](docs/demo.md) |
 | | [Your data and backups](docs/backups.md) |
 | | [Locked out?](docs/admin.md#locked-out) |
+| Everyone | [Roadmap](docs/roadmap.md): what will probably come next |
 | Developers | [Adding and translating text](docs/translations.md) |
 | | [Block format](docs/block-format.md), [databases](docs/databases.md) and [encryption](docs/vault.md): how things are stored |
 | | [Security](docs/security.md): the rules that the code keeps to |
