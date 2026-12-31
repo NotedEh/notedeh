@@ -1,5 +1,9 @@
 # NotedEh
 
+**[www.notedeh.ca](https://www.notedeh.ca)** shows what it does, with pictures and a short film.
+
+![A page in NotedEh, with the pages of the workspace on the left and a table of open tasks](.github/welcome.webp)
+
 NotedEh is a workspace for small teams that runs on your own server: pages, databases and files that everyone can work on at the same time, and that stay with you. It runs in Docker and keeps everything in one Postgres database and a folder of files.
 
 - **Pages** inside pages, with a block editor, live co-editing, comments, history, templates and backlinks.
@@ -18,21 +22,21 @@ NotedEh is young, and one person looks after it. Keep [backups](docs/backups.md)
 You need Docker on a 64-bit machine, with an Intel, AMD or ARM processor. A Mac will do, and so will a Raspberry Pi with a 64-bit system.
 
 1. Put two files from this repository in a folder of their own: `compose.yaml`, and `.env.example` saved as `.env`.
-3. In `.env`, choose a `POSTGRES_PASSWORD`. For another port or address, change these two as well:
+2. In `.env`, choose a `POSTGRES_PASSWORD`. For another port or address, change these two as well:
 
    ```sh
    PORT=3080
    PUBLIC_URL=http://localhost:3080
    ```
 
-4. Start it, and look at the log:
+3. Start it, and look at the log:
 
    ```sh
    docker compose up -d
    docker compose logs app
    ```
 
-5. The log shows a one-time setup link. Open it to name your workspace and create the first account. Then invite others from **People**, at the bottom of the sidebar.
+4. The log shows a one-time setup link. Open it to name your workspace and create the first account. Then invite others from **People**, at the bottom of the sidebar.
 
 Use an `https://` address as soon as anyone opens NotedEh from another device. [Behind a reverse proxy](docs/reverse-proxy.md) shows how, also for NPMplus. Then see that [backups](docs/backups.md) go to another disk, and encrypt them.
 
