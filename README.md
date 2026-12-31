@@ -43,14 +43,14 @@ All settings that are not in the app are in `.env`, each with an explanation. `c
 GitHub signs what it builds from this repository. With its command line tool:
 
 ```sh
-gh attestation verify oci://ghcr.io/notedeh/notedeh:latest --repo notedeh/notedeh
+gh attestation verify oci://ghcr.io/notedeh/notedeh:latest --repo NotedEh/notedeh
 ```
 
 ### Build it yourself
 
 
 ```sh
-git clone https://github.com/notedeh/notedeh.git
+git clone https://github.com/NotedEh/notedeh.git
 cd notedeh
 cp .env.example .env
 docker compose up -d --build
@@ -59,7 +59,7 @@ docker compose logs app
 
 ## Update
 
-[CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/notedeh/notedeh/releases) say what changed, and what to look at before you update.
+[CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/NotedEh/notedeh/releases) say what changed, and what to look at before you update.
 
 With the ready image:
 
