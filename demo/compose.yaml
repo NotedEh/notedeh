@@ -1,0 +1,62 @@
+# The demo: everyone who opens it gets a copy of a sample workspace, which is deleted afterwards. See docs/demo.md
+#
+# It has its own name, volumes and database, and never touches a NotedEh that runs on the same machine.
+name: notedeh-demo
+
+services:
+  demo:
+    # The same image as NotedEh itself. "docker compose up -d --build" makes it from this folder instead.
+    image: ghcr.io/notedeh/notedeh:${NOTEDEH_VERSION:-latest}
+    build: ..
+    command: ["node", "server/demo/door.ts"]
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3090}:3000"
+    environment:
+      DATABASE_URL: postgres://demo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file of this folder}@db:5432/demo
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3090}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+      DEMO_COPIES: ${DEMO_COPIES:-20}
+      DEMO_PER_ADDRESS: ${DEMO_PER_ADDRESS:-3}
+      DEMO_STARTS_PER_HOUR: ${DEMO_STARTS_PER_HOUR:-10}
+      DEMO_IDLE_MINUTES: ${DEMO_IDLE_MINUTES:-30}
+      DEMO_HOURS: ${DEMO_HOURS:-3}
+      DEMO_COPY_MB: ${DEMO_COPY_MB:-150}
+      DEMO_CLOSED: ${DEMO_CLOSED:-}
+    volumes:
+      - copies:/data
+    # Whatever happens in the demo, the rest of the machine keeps its memory and goes first.
+    mem_limit: ${DEMO_MEMORY:-4g}
+    cpu_shares: 256
+    pids_limit: 2000
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Not published: only the demo can reach it. It makes and deletes a database for each copy, so it must never be one that is in use.
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    # Nothing in it has to last, so it does not wait for the disk.
+    command: ["postgres", "-c", "max_connections=400", "-c", "synchronous_commit=off"]
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file of this folder}
+      POSTGRES_DB: demo
+    volumes:
+      - database:/var/lib/postgresql
+    mem_limit: 2g
+    cpu_shares: 256
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d demo -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  copies:
+  database:

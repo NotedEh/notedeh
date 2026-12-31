@@ -1,0 +1,56 @@
+# The name of the volumes, the database and its user. Your data is found by it, so it never changes after the first start.
+name: ${NOTEDEH_NAME:?Add a line NOTEDEH_NAME to .env. For a NotedEh from before version 1.38.0 it is NOTEDEH_NAME=noteit, for a new one NOTEDEH_NAME=notedeh}
+
+services:
+  app:
+    # The ready image. "docker compose up -d --build" makes it from this folder instead.
+    image: ghcr.io/notedeh/notedeh:${NOTEDEH_VERSION:-latest}
+    build: .
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgres://${NOTEDEH_NAME}:${POSTGRES_PASSWORD:-${NOTEDEH_NAME}}@db:5432/${NOTEDEH_NAME}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      MAX_IMPORT_MB: ${MAX_IMPORT_MB:-2000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      ACTIVITY_DAYS: ${ACTIVITY_DAYS:-90}
+      LINK_PREVIEWS: ${LINK_PREVIEWS:-on}
+      BACKUP_HOURS: ${BACKUP_HOURS:-24}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      BACKUP_KEY: ${BACKUP_KEY:-}
+    volumes:
+      - files:/data
+      # A folder or disk of your choice when BACKUP_FOLDER is set in .env.
+      - ${BACKUP_FOLDER:-backups}:/backups
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Not published: only the app can reach it.
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${NOTEDEH_NAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-${NOTEDEH_NAME}}
+      POSTGRES_DB: ${NOTEDEH_NAME}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${NOTEDEH_NAME} -d ${NOTEDEH_NAME} -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database:
+  files:
+  backups:

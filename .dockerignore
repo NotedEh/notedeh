@@ -1,0 +1,9 @@
+.git
+**/.env
+.gitea
+.github
+node_modules
+dist
+data
+docs
+site/pictures

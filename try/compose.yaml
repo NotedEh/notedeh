@@ -1,0 +1,54 @@
+# A second NotedEh to try things in, filled with a sample workspace. It keeps what you change, also across updates. See docs/demo.md
+#
+# It has its own name, volumes and database, and never touches a NotedEh that runs on the same machine.
+name: notedeh-try
+
+services:
+  app:
+    # The same image as NotedEh itself. "docker compose up -d --build" makes it from this folder instead.
+    image: ghcr.io/notedeh/notedeh:${NOTEDEH_VERSION:-latest}
+    build: ..
+    # The first line only does something while there are no accounts yet.
+    command: ["sh", "-c", "node server/demo/fill.ts && exec node server/main.ts"]
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3091}:3000"
+    environment:
+      DATABASE_URL: postgres://noteit:${POSTGRES_PASSWORD:-noteit}@db:5432/noteit
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3091}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+      SAMPLE_PASSWORD: ${SAMPLE_PASSWORD:-}
+      # Without a name of its own, signing in here would sign you out of another NotedEh at the same address.
+      SESSION_NAME: notedeh-try
+      BACKUP_KEEP: 3
+    volumes:
+      - files:/data
+      - backups:/backups
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Not published: only the app can reach it.
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: noteit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-noteit}
+      POSTGRES_DB: noteit
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noteit -d noteit -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database:
+  files:
+  backups:

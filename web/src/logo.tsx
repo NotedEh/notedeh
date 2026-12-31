@@ -1,0 +1,34 @@
+import { t } from './i18n.ts';
+// The logo, drawn in the page so that its colours follow the light or dark setting of the app (--logo-… in styles.css).
+// The letters come from Bricolage Grotesque Bold (SIL Open Font License 1.1) and are saved as shapes. Icons for browsers
+// and home screens are in web/public.
+
+/** The h that is a Canada goose. Its cheek and eye are holes, so that they show what is behind it in the dark. */
+const BODY = 'M27 33C31 27.5 36 25 42 25C53 25 60 32 60 44V58Q60 60 58 60H49Q47 60 47 58V46C47 41 44.5 38 40 38C33 38 27 42 27 49H25V33Z';
+const NECK = 'M14 58V17C14 8 20 3 27 3C32 3 35 6 35.5 9.5L45 13Q46.5 14 45 15L33 16.5C29 17 27 19 27 23V58Q27 60 25 60H16Q14 60 14 58ZM20 13.5C23 13 26.5 14.2 29 16.2C26.5 17.2 24.3 19.3 23.8 21.8C20.8 21 19 17.5 20 13.5ZM26.7 9A1.8 1.8 0 1 0 30.3 9A1.8 1.8 0 1 0 26.7 9Z';
+const FACE = 'M20 13.5C23 13 26.5 14.2 29 16.2C26.5 17.2 24.3 19.3 23.8 21.8C20.8 21 19 17.5 20 13.5ZM26.7 9A1.8 1.8 0 1 0 30.3 9A1.8 1.8 0 1 0 26.7 9Z';
+const Goose = ({ at }: { at: string }) => (
+  <g transform={at}><path fill="var(--logo-body)" d={BODY} /><path fill="var(--logo-neck)" fillRule="evenodd" d={NECK} /><path fill="var(--logo-face)" d={FACE} /></g>
+);
+
+/** "NotedE": where each letter starts, and its shape. */
+const LETTERS: [number, string][] = [
+  [-3, 'M43 0V660H238L496 187H498V660H641V0H456L188 486H186V0Z'],
+  [52.55, 'M282 -14Q207 -14 148.5 16.5Q90 47 57.5 108.0Q25 169 25 262Q25 357 59.0 418.0Q93 479 151.5 509.0Q210 539 283 539Q359 539 417.0 508.5Q475 478 507.5 416.5Q540 355 540 262Q540 166 506.0 105.0Q472 44 413.5 15.0Q355 -14 282 -14ZM285 94Q320 94 344.0 113.0Q368 132 381.0 168.0Q394 204 394 254Q394 309 380.0 346.5Q366 384 340.5 404.5Q315 425 279 425Q245 425 220.5 406.0Q196 387 183.5 350.5Q171 314 171 263Q171 184 201.0 139.0Q231 94 285 94Z'],
+  [98.29, 'M240 -11Q153 -11 109.5 34.0Q66 79 66 173V411H7V505H15Q70 511 93.5 540.5Q117 570 122 630L123 643H209V525H334V408H209V186Q209 148 227.5 131.0Q246 114 274 114Q289 114 304.5 118.5Q320 123 334 131V3Q305 -5 282.0 -8.0Q259 -11 240 -11Z'],
+  [127.17, 'M285 -14Q214 -14 164.5 7.0Q115 28 84.0 65.0Q53 102 39.0 150.0Q25 198 25 253Q25 310 39.5 361.5Q54 413 84.0 453.0Q114 493 162.0 516.0Q210 539 275 539Q340 539 387.0 516.5Q434 494 462.5 454.0Q491 414 500.5 360.5Q510 307 501 243L114 237V318L391 324L371 277Q376 323 367.0 356.0Q358 389 335.5 406.5Q313 424 275 424Q235 424 210.5 403.5Q186 383 175.0 346.0Q164 309 164 260Q164 175 194.5 135.0Q225 95 286 95Q314 95 332.5 102.5Q351 110 362.5 123.5Q374 137 378.5 155.0Q383 173 382 194L514 186Q516 151 505.5 115.5Q495 80 468.5 51.0Q442 22 396.5 4.0Q351 -14 285 -14Z'],
+  [170.37, 'M227 -14Q170 -14 124.5 16.5Q79 47 52.0 109.0Q25 171 25 267Q25 358 49.5 418.5Q74 479 118.0 509.0Q162 539 221 539Q269 539 305.0 519.0Q341 499 364.0 456.5Q387 414 396 347H405Q400 385 395.0 419.0Q390 453 387.5 484.0Q385 515 385 541V695H530L529 196L530 0H403L406 166H398Q387 107 364.0 66.5Q341 26 307.0 6.0Q273 -14 227 -14ZM274 103Q298 103 319.0 114.0Q340 125 354.5 146.0Q369 167 377.5 195.0Q386 223 386 257V264Q386 291 380.5 314.5Q375 338 365.0 357.0Q355 376 341.0 389.5Q327 403 310.0 410.0Q293 417 274 417Q241 417 217.5 395.5Q194 374 182.5 338.5Q171 303 171 258Q171 215 183.0 179.5Q195 144 218.0 123.5Q241 103 274 103Z'],
+  [219.44, 'M43 0V660H187V0ZM146 0V121H509V0ZM146 278V388H463V278ZM146 539V660H509V539Z'],
+];
+
+/** Next to the name of the workspace, which says enough for screen readers. */
+export const LogoIcon = ({ size = 22 }: { size?: number }) => (
+  <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true"><Goose at="translate(-5 .5)" /></svg>
+);
+
+export const LogoName = ({ height = 40 }: { height?: number }) => (
+  <svg className="logo-name" viewBox="0 0 316 64" height={height} role="img" aria-label={t('NotedEh')}>
+    {LETTERS.map(([x, d], at) => <path key={x} fill={at === LETTERS.length - 1 ? 'var(--logo-body)' : 'var(--logo-neck)'} transform={`translate(${x} 60) scale(0.08182 -0.08182)`} d={d} />)}
+    <Goose at="translate(254.96 0)" />
+  </svg>
+);

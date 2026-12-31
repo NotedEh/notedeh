@@ -1,0 +1,13 @@
+/** Emoji offered as page icons. In text, typing ":" searches the full set. */
+const list = '😀 grinning happy smile|😄 laugh happy|😂 joy tears lol|🙂 smile|😉 wink|😍 love heart eyes|🤔 thinking hmm|😅 sweat phew|😎 cool sunglasses|😢 sad cry|😡 angry|🥳 party celebrate|🙌 hooray praise|👏 clap applause|👍 thumbs up yes|👎 thumbs down no|👋 wave hello|🙏 thanks please|💪 strong muscle|👀 eyes look|🧠 brain mind|👤 person user|👥 people team|🤝 handshake deal\n❤️ heart love|💡 idea bulb tip|⭐ star favorite|✨ sparkles new|🔥 fire hot|⚡ lightning fast|🎉 tada party|🏆 trophy win|🥇 medal first|🎯 target goal|🚀 rocket launch|💯 hundred perfect|✅ check done|☑️ checkbox|❌ cross no|⚠️ warning caution|❗ important exclamation|❓ question|ℹ️ info information|🚫 forbidden stop|🔴 red circle|🟠 orange circle|🟡 yellow circle|🟢 green circle|🔵 blue circle|🟣 purple circle\n📄 page document|📝 memo note write|📒 notebook ledger|📚 books library|📖 book read|🔖 bookmark|📌 pin|📎 paperclip attach|📁 folder|🗂️ dividers index|🗃️ box archive files|📋 clipboard list|📅 calendar date|⏰ alarm clock|⏳ hourglass time|📈 chart up growth|📉 chart down|📊 bar chart data|🧮 abacus math|💰 money bag|💳 card payment|🧾 receipt invoice|✉️ mail email|📣 megaphone announce|💬 chat comment|📞 phone call|🔔 bell alert|🔍 search find|🔒 lock private|🔑 key password|🛡️ shield security|⚙️ gear settings|🔧 wrench fix|🔨 hammer build|🧰 toolbox|🧪 test experiment|🔬 microscope research|🧭 compass direction|🗺️ map|🏷️ label tag|📦 package box|🚚 truck delivery|🛒 cart shopping\n💻 laptop computer|🖥️ desktop computer|📱 mobile phone|🖨️ printer|💾 save disk|🗄️ cabinet database|🌐 web globe|☁️ cloud|🐛 bug|🤖 robot|🎨 art design palette|✏️ pencil edit|📷 camera photo|🎬 film video|🎵 music note|🎧 headphones|🎮 game|🏠 home house|🏢 office building|🏭 factory|🏥 hospital health|🏫 school|✈️ plane travel|🚗 car|🚲 bike|⛰️ mountain|🌍 earth world|🌱 seedling grow|🌳 tree|🌻 flower sunflower|☀️ sun|🌙 moon night|❄️ snow cold|🌈 rainbow|🌊 wave water|🐶 dog|🐱 cat|🦊 fox|🐼 panda|🦉 owl|🐝 bee|🦋 butterfly|🍎 apple|🍕 pizza|🍔 burger|🥗 salad|🍰 cake|☕ coffee|🍺 beer|🍷 wine|⚽ soccer|🏀 basketball|🏃 run|🧘 yoga|🎁 gift|🎓 graduate education|💼 briefcase work|👑 crown|🧩 puzzle piece|🏁 finish flag|🚧 construction progress|♻️ recycle|➡️ arrow right|⬆️ arrow up';
+
+export type Emoji = { char: string; words: string };
+export const emoji: Emoji[] = list.split(/[|\n]/).map((entry) => {
+  const split = entry.indexOf(' ');
+  return { char: entry.slice(0, split), words: entry.slice(split + 1) };
+});
+
+export function findEmoji(query: string): Emoji[] {
+  const parts = query.toLowerCase().split(/[\s_]+/).filter(Boolean);
+  return emoji.filter(({ words }) => parts.every((part) => words.split(' ').some((word) => word.startsWith(part))));
+}
